@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First quote walkthrough</title>
+<meta name="claude:search" content="A clickable mockup of an in-app guided walkthrough for quoting software. A spotlight and a small card lead a new user from an empty account to a first sent quote, then ask what matters most and hand over to a person. White and blue app screens. Also: product tour, onboarding demo, interactive guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--side:light-dark(#0f1f4d,#0a1330);--ink:light-dark(#111a33,#edf1fb);--soft:light-dark(#4b5673,#aab5cf);--line:light-dark(#dde3f0,#27324d);--tint:light-dark(#eef3ff,#16224a);--blue:#164df1;--link:light-dark(#164df1,#8fabff);--ok:light-dark(#0b7a4b,#5bd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+h1{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:700}h2{font-size:18px;margin:0 0 10px}p{margin:0 0 12px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:500}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #7fa0ff;outline-offset:2px}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 16px;background:var(--tint);font-size:14px;position:relative;z-index:60}
+.bar span{flex:1 1 200px}.bar button{font-size:14px;padding:6px 12px}
+.app{flex:1;display:grid;grid-template-columns:200px minmax(0,1fr);min-height:0}
+nav{background:var(--side);color:#dbe4ff;padding:20px 14px;font-size:15px}
+nav b{display:block;font-size:18px;color:#fff;margin:0 10px 20px}nav div{padding:9px 10px;border-radius:7px}nav .on{background:var(--blue);color:#fff}
+main{overflow:auto;padding:28px clamp(16px,4vw,48px) 260px}
+.wrap{max-width:860px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px}.head h1{margin:0}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+</style>
+<div class="bar"><span><b>Simulated mockup.</b> Sample data, nothing is sent.</span>
+<button id="resume" hidden>Resume guide</button><button id="skip">Skip to the handover</button><button id="restart">Restart</button></div>
+<div class="app"><nav aria-label="Sample menu"><b>Salesbuildr</b><div>Home</div><div class="on">Quotes</div><div>Products</div><div>Companies</div><div>Templates</div><div>Storefront</div></nav>
+<main id="main">
+<style>
+.empty{border:1px solid var(--line);border-radius:12px;padding:44px 20px;text-align:center}
+.empty svg{width:150px;height:110px}
+.empty h2{margin:14px 0 4px}
+</style>
+<section class="wrap" id="v-home"><div class="head"><h1>Quotes</h1><button class="pri" id="new">New quote</button></div>
+<div class="empty"><svg viewBox="0 0 150 110" aria-hidden="true"><rect x="38" y="8" width="84" height="98" rx="7" fill="#b9caff"/><rect x="28" y="3" width="84" height="98" rx="7" fill="#fff" stroke="#164df1" stroke-width="2"/><rect x="40" y="16" width="30" height="9" rx="2" fill="#164df1"/><path d="M40 38h60M40 49h60M40 60h42" stroke="#b9caff" stroke-width="5" stroke-linecap="round"/><rect x="72" y="76" width="28" height="12" rx="3" fill="#164df1"/></svg>
+<h2>No quotes yet</h2><p class="soft">Your sample company and products are ready to try.</p></div></section>
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+.co{display:block;text-align:left;padding:12px 16px;min-width:260px}.co small{display:block;color:var(--soft);font-weight:400}.co.on{border:2px solid var(--blue);background:var(--tint)}
+#find{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 14px;font-size:16px}
+.hit{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:center;text-align:left;border-radius:0;border-width:0 1px 1px;padding:12px 14px}
+.hit small{display:block;color:var(--soft);font-weight:400}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 50px 90px;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.row span:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.sug{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--tint);border-radius:10px;padding:12px 16px;margin-top:16px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding:16px 0}
+</style>
+<section class="wrap" id="v-edit" hidden><div class="head"><h1>New quote</h1><button class="pri" id="prev">Preview</button></div>
+<h2>Who is it for?</h2><div class="pick"><button class="co" id="co">Test Company<small>Sample company, not in your PSA</small></button></div>
+<h2>Products</h2><label for="find" class="soft">Search products</label><input id="find" autocomplete="off" placeholder="Try laptop"><div id="hits"></div>
+<div id="lines"></div>
+<div class="sug" id="sug" hidden><span><b>Often sold with this laptop</b><br><span class="soft">USB-C docking station, $189.00</span></span><button id="dock">Add dock</button></div>
+<div class="tot" id="tot" hidden><span>Total</span><span id="sum"></span></div></section>
+<style>
+.paper{background:#fff;color:#111a33;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px #0b174022}
+.paper header{background:var(--blue);color:#fff;padding:30px clamp(18px,4vw,36px)}.paper header h2{font-size:26px;margin:0 0 4px}
+.paper>div{padding:22px clamp(18px,4vw,36px)}.paper .row{border-color:#dde3f0}
+</style>
+<section class="wrap" id="v-preview" hidden><div class="head"><h1>Preview</h1><button class="pri" id="send">Send to me</button></div>
+<div class="paper"><header><h2>New laptop for your team</h2>Prepared for Test Company</header><div><p>Thanks for the chance to help. Here is what we recommend, set up and ready to use.</p><div id="plines"></div><div class="tot"><span>Total</span><span id="psum"></span></div></div></div></section>
+<style>
+.win{background:var(--blue);color:#fff;border-radius:14px;padding:26px clamp(18px,4vw,34px);margin-bottom:28px}.win p{margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 28px}.opts button{text-align:left;padding:13px 16px}
+[aria-pressed=true]{border:2px solid var(--blue)!important;background:var(--tint)}
+.plan{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.next{border:1px solid var(--line);border-radius:14px;padding:22px clamp(18px,3vw,28px)}.next ol{margin:0 0 18px;padding-left:22px}.next li{margin:7px 0}
+.slots{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section class="wrap" id="v-done" hidden><div class="win"><h1 id="wt" tabindex="-1">Your first quote is ready</h1><p id="wp"></p></div>
+<h2>What made you choose Salesbuildr?</h2><p class="soft">One answer. We use it to plan what comes next.</p><div class="opts" id="opts"></div>
+<div id="out" hidden><div class="plan" id="plan"></div><div class="next" id="next" aria-live="polite"></div></div></section>
+</main></div>
+<style>
+#ring{position:fixed;z-index:40;border-radius:12px;border:3px solid #ffb020;box-shadow:0 0 0 9999px #0a133099;pointer-events:none;transition:all .25s}
+#coach{position:fixed;z-index:50;width:min(330px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 16px 50px #0008;transition:top .25s,left .25s}
+#coach h2{margin:4px 0 4px}#coach p{margin:0 0 12px;font-size:15px}#coach small{color:var(--soft);font-size:13px}
+#coach footer{display:flex;justify-content:space-between;gap:8px}#coach button{font-size:14px;padding:6px 12px}#coach .x{border:0;padding-left:0;color:var(--link)}
+.nudge{animation:n .3s}@keyframes n{30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+</style>
+<div id="ring" hidden></div>
+<div id="coach" role="dialog" aria-labelledby="ch" hidden><small id="cn"></small><h2 id="ch"></h2><p id="cp"></p><footer><button class="x" id="exit">Exit guide</button><button id="auto">Do it for me</button></footer></div>
+<script>
+{
+const $=i=>document.getElementById(i),usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const P=[['14-inch business laptop','16 GB memory, 512 GB drive',1149],['16-inch performance laptop','32 GB memory, 1 TB drive',1799]];
+const T=[
+['home','new','Start your first quote','Click New quote. This takes a minute or two.'],
+['edit','co','Pick the test company','It is a sample, so nothing reaches a real customer or your PSA.'],
+['edit','find','Find a laptop','Type "laptop" in the search box.'],
+['edit','hit0','Add it to the quote','Click the first result.'],
+['edit','dock','Add the suggested dock','Add-ons like this appear by category. You can set your own later.'],
+['edit','prev','See what your customer sees','Click Preview.'],
+['preview','send','Send it to yourself','Open it like a customer would.']];
+const R=[
+['Reliable PSA sync',['Follow one sales order from quote to PSA','Review the suggested mapping together','Agree who needs to approve it before you connect']],
+['Bundles and custom builds',['Build one of your real bundles together','Check what your customer sees on the invoice','Check how the parts and costs reach your PSA']],
+['My team can quote on their own',['Your team builds a real quote while we help','Set up the template they will use most','Agree what each person can edit']],
+['A storefront for my customers',['Skip the quote training','Set up one category, one product and one test company','Place a test order together']],
+['Replacing our quoting tool',['Rebuild one of your current quotes together','List what has to move over','Set a switch date']]];
+const PL=['Starter','Advanced and Premium'];
+let step=0,on=true,start=0,lines=[],why=-1,plan=1;
+const view=v=>{for(const x of['home','edit','preview','done'])$('v-'+x).hidden=x!==v;$('main').scrollTop=0};
+const place=()=>{const s=T[step],e=s&&$(s[1]);if(!on||!e){$('ring').hidden=$('coach').hidden=true;return}
+ $('ring').hidden=$('coach').hidden=false;const r=e.getBoundingClientRect(),c=$('coach'),h=c.offsetHeight,w=c.offsetWidth;
+ Object.assign($('ring').style,{left:r.left-7+'px',top:r.top-7+'px',width:r.width+14+'px',height:r.height+14+'px'});
+ const below=r.bottom+20+h<innerHeight;c.style.top=(below?r.bottom+20:Math.max(8,r.top-h-20))+'px';c.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px'};
+const show=()=>{const s=T[step];$('resume').hidden=on||!s;if(!s){place();return}
+ view(s[0]);$('cn').textContent=`Step ${step+1} of ${T.length}`;$('ch').textContent=s[2];$('cp').textContent=s[3];
+ if(on){const e=$(s[1]);if(e){e.scrollIntoView({block:'center'});e.focus({preventScroll:true})}}place()};
+const draw=()=>{const h=lines.map(l=>`<div class="row"><span>${l[0]}</span><span>1</span><span>${usd(l[1])}</span></div>`).join(''),t=usd(lines.reduce((a,l)=>a+l[1],0));
+ $('lines').innerHTML=$('plines').innerHTML=h;$('sum').textContent=$('psum').textContent=t;$('tot').hidden=!lines.length};
+const go=n=>{if(!start)start=Date.now();step=Math.max(step,n);show()};
+const search=()=>{const q=$('find').value.trim().toLowerCase(),m=q.length>2&&!lines.length?P.map((p,i)=>[p,i]).filter(([p])=>p[0].includes(q)):[];
+ $('hits').innerHTML=m.map(([p,i])=>`<button class="hit" id="hit${i}" data-i="${i}"><span>${p[0]}<small>${p[1]}</small></span><span>${usd(p[2])}</span></button>`).join('');
+ if(m.length&&step===2){step=3;show();$('find').focus({preventScroll:true})}else place()};
+const finish=skip=>{step=T.length;on=false;const s=start?Math.max(1,Math.round((Date.now()-start)/1000)):0;
+ $('wt').textContent=skip?'After the first quote':'Your first quote is ready';
+ $('wp').textContent=skip?'This is where the guide hands over to a person.':`Built in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}, before connecting a PSA.`;view('done');show();opts();$('wt').focus()};
+const opts=()=>{$('opts').innerHTML=R.map((r,i)=>`<button data-w="${i}" aria-pressed="${i===why}">${r[0]}</button>`).join('');$('out').hidden=why<0;if(why<0)return;
+ $('plan').innerHTML=PL.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===plan}">${p}</button>`).join('');
+ $('next').innerHTML=`<h2>${plan?'Your first session, with a person':'Your next steps, with help when you want it'}</h2><ol>${R[why][1].map(x=>`<li>${x}</li>`).join('')}</ol><p class="soft">${plan?'Your onboarding specialist sees your answer before the call. Pick a sample time:':'Follow the in-app guide, or bring these to weekly office hours.'}</p><div class="slots">${(plan?['Tuesday 10:00','Wednesday 14:00','Thursday 11:00']:['Join office hours','Ask a person now']).map(x=>`<button data-s="${x}">${x}</button>`).join('')}</div>`};
+const reset=()=>{step=0;on=true;start=0;lines=[];why=-1;plan=1;$('find').value='';$('hits').innerHTML='';$('co').classList.remove('on');$('sug').hidden=true;draw();show()};
+$('new').onclick=()=>go(1);
+$('co').onclick=()=>{$('co').classList.add('on');go(2)};
+$('find').oninput=search;
+$('hits').onclick=e=>{const b=e.target.closest('.hit');if(!b)return;const p=P[b.dataset.i];lines=[[p[0],p[2]]];$('find').value='';$('hits').innerHTML='';$('sug').hidden=false;draw();go(4)};
+$('dock').onclick=()=>{lines.push(['USB-C docking station',189]);$('sug').hidden=true;draw();go(5)};
+$('prev').onclick=()=>{if(lines.length)go(6)};
+$('send').onclick=()=>finish(false);
+$('auto').onclick=()=>{const id=T[step][1];if(id==='find'){$('find').value='laptop';search()}else $(id).click()};
+$('exit').onclick=()=>{on=false;show()};$('resume').onclick=()=>{on=true;show()};$('restart').onclick=reset;$('skip').onclick=()=>finish(true);
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b){why=+b.dataset.w;opts();$('next').scrollIntoView({block:'nearest'})}};
+$('plan').onclick=e=>{const b=e.target.closest('button');if(b){plan=+b.dataset.p;opts()}};
+$('next').onclick=e=>{const b=e.target.closest('button');if(b){$('next').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));b.textContent=b.dataset.s+' (selected)'}};
+addEventListener('click',e=>{if(!on||!T[step]||e.target.closest('.bar,#coach'))return;const t=$(T[step][1]);if(t&&!t.contains(e.target)&&!(step===3&&e.target.closest('#find,.hit'))){e.preventDefault();e.stopPropagation();const c=$('coach');c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}},true);
+addEventListener('resize',place);$('main').addEventListener('scroll',place);document.fonts?.ready.then(place);
+reset();
+}
+</script></body></html>
