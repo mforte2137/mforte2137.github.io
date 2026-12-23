@@ -2,84 +2,90 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First quote walkthrough</title>
-<meta name="claude:search" content="A clickable mockup of an in-app guided walkthrough for quoting software. A spotlight and a small card lead a new user from an empty account to a first sent quote, then ask what matters most and hand over to a person. White and blue app screens. Also: product tour, onboarding demo, interactive guide.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="claude:search" content="A clickable mockup of an in-app guided walkthrough for quoting software. It asks one question, then a spotlight leads a new user through creating, building and sending a first quote, or placing a test store order, and hands over to a person. White app screens with a side menu and black buttons. Also: product tour, onboarding demo, interactive guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Raleway:wght@900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--side:light-dark(#0f1f4d,#0a1330);--ink:light-dark(#111a33,#edf1fb);--soft:light-dark(#4b5673,#aab5cf);--line:light-dark(#dde3f0,#27324d);--tint:light-dark(#eef3ff,#16224a);--blue:#164df1;--link:light-dark(#164df1,#8fabff);--ok:light-dark(#0b7a4b,#5bd6a0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--ink:#20242c;--soft:#6a7078;--line:#d9dce1;--pbtn:#000;--blue:#164df1;--ok:#138a13}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
-h1{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:700}h2{font-size:18px;margin:0 0 10px}p{margin:0 0 12px}
-button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:500}
-button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-:focus-visible{outline:3px solid #7fa0ff;outline-offset:2px}
-.soft{color:var(--soft)}
+body{margin:0;background:#f6f7f8;color:var(--ink);font:15px/1.45 "Hanken Grotesk",Inter,Arial,sans-serif;display:flex;flex-direction:column}
+h1,h2,h3{font-weight:600}.b{font-weight:600}.doc h2{font:900 21px Raleway,Arial,sans-serif}.doc{font-family:Arial,Helvetica,sans-serif}
+h1{font-size:28px;line-height:1.1;margin:0 0 8px}h2{font-size:19px;margin:0 0 10px}p{margin:0 0 12px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:42px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:8px 16px;font-weight:500}
+.b{background:var(--pbtn);border-color:var(--pbtn);color:#fff}.b.off{background:#9a9da3;border-color:#9a9da3}.bl{background:#007fb4;border-color:#007fb4;color:#fff;font:900 15px Raleway,Arial,sans-serif}
+:focus-visible{outline:3px solid #7fa0ff;outline-offset:2px}.soft{color:var(--soft)}.btn{display:block;text-align:center;border:1px solid var(--line);border-radius:4px;padding:9px 12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 16px;background:var(--tint);font-size:14px;position:relative;z-index:60}
-.bar span{flex:1 1 200px}.bar button{font-size:14px;padding:6px 12px}
-.app{flex:1;display:grid;grid-template-columns:200px minmax(0,1fr);min-height:0}
-nav{background:var(--side);color:#dbe4ff;padding:20px 14px;font-size:15px}
-nav b{display:block;font-size:18px;color:#fff;margin:0 10px 20px}nav div{padding:9px 10px;border-radius:7px}nav .on{background:var(--blue);color:#fff}
-main{overflow:auto;padding:28px clamp(16px,4vw,48px) 260px}
-.wrap{max-width:860px;margin:0 auto}
-.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px}.head h1{margin:0}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+.bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 16px;background:#e6edff;font-size:14px;position:relative;z-index:60}
+.bar span{flex:1 1 200px}.bar button{font-size:14px;padding:5px 12px}
+.shell{flex:1;display:grid;grid-template-columns:200px minmax(0,1fr);min-height:0}
+nav{background:#fff;border-right:1px solid var(--line);padding:14px 10px;overflow:auto;color:#475069}nav b{display:block;color:var(--blue);font-size:18px;margin:0 8px 14px}nav small{display:block;margin:0 8px 6px;font-weight:600}nav div{padding:7px 10px;border-radius:8px}nav .on{background:#ebebec;color:#000}nav .in2{margin-left:16px}
+.col{display:flex;flex-direction:column;min-height:0}.hd{background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:600}.hd span{font-size:14px;font-weight:400;color:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 40px 6px 12px}
+@media(max-width:1000px){.shell{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+main{flex:1;overflow:auto;padding:26px clamp(16px,3vw,32px) 240px}.wrap{max-width:900px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}.head h1{margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 26px}.opts button{text-align:left;padding:13px 16px;font-weight:500}.opts small{display:block;color:var(--soft);font-weight:400}#kinds{margin-top:24px}#kinds button{padding:18px}
+[aria-pressed=true]{border:2px solid var(--blue)!important;background:#eef3ff}
 </style>
-<div class="bar"><span><b>Simulated mockup.</b> Sample data, nothing is sent.</span>
-<button id="resume" hidden>Resume guide</button><button id="skip">Skip to the handover</button><button id="restart">Restart</button></div>
-<div class="app"><nav aria-label="Sample menu"><b>Salesbuildr</b><div>Home</div><div class="on">Quotes</div><div>Products</div><div>Companies</div><div>Templates</div><div>Storefront</div></nav>
+<div class="bar"><span><b>Simulated mockup.</b> Sample data, nothing is sent.</span><button id="resume" hidden>Resume guide</button><button id="skip">Skip to the handover</button><button id="restart">Restart</button></div>
+<div class="shell"><nav id="nav" aria-label="Sample menu"></nav><div class="col"><div class="hd">Quotes<span>Quick search</span></div>
 <main id="main">
+<section class="wrap" id="v-ask"><h1 id="at" tabindex="-1">What do you want to do first?</h1><p class="soft">One question. Your guide and your first session follow from the answer.</p><div class="opts" id="kinds"></div></section>
+<style>.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}.tb .in{flex:0 1 240px}.tb .b{margin-left:auto}.list{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.list>div{display:flex;justify-content:space-between;gap:12px;background:#eef1f6;padding:11px 18px;font-size:14px;font-weight:600;color:#475069}.list>p{margin:0;padding:54px 20px;text-align:center}.list svg{display:block;width:120px;height:88px;margin:0 auto 12px}@media(max-width:700px){.list>div span:nth-child(n+4){display:none}}</style>
+<section class="wrap" id="v-home" hidden><span class="soft">Every quote in your pipeline: draft, waiting, approved and expired.</span><div class="tb"><span class="in soft">Search quotes</span><button type="button">Filters</button><button class="b" id="new">+ New</button></div><div class="list"><div><span>Title/number</span><span>Contact</span><span>Status</span><span>Profit</span><span>Total</span></div><p><svg viewBox="0 0 150 110" aria-hidden="true"><rect x="38" y="8" width="84" height="98" rx="5" fill="#dfe4ee"/><rect x="28" y="3" width="84" height="98" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><rect x="40" y="16" width="30" height="9" fill="#164df1"/><path d="M40 38h60M40 49h60M40 60h42" stroke="#dfe4ee" stroke-width="5"/><rect x="72" y="76" width="28" height="12" rx="3"/></svg><b>No quotes yet</b><br><span class="soft">A test company and sample products are ready to try.</span></p></div></section>
+<style>.shop{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}.shop svg{width:130px;height:96px;flex:none}.shop div{flex:1 1 200px}.shop p{margin:0}
+.paper{background:#fff;border:1px solid var(--line);box-shadow:0 8px 30px #0001}.paper header{background:var(--blue);color:#fff;padding:28px clamp(18px,4vw,36px)}.paper header h2{font-size:25px;margin:0 0 4px}.paper>div{padding:24px clamp(16px,3vw,36px)}</style>
+<section class="wrap" id="v-store" hidden><div class="head"><h1>Storefront setup</h1><button class="b" id="sview">View as customer</button></div><h2>Laptops</h2><p class="soft" id="sstate"></p><div class="shop"><svg viewBox="0 0 130 96" aria-hidden="true"><use href="#lap"/></svg><div><b>16-inch business laptop</b><p class="soft">Core 5, 16 GB memory, 512 GB drive</p><p>$1,157.10</p></div><button id="sadd">Add to store</button></div></section>
+<section class="wrap" id="v-shop" hidden><div class="paper"><header><h2>Test Company store</h2>Order approved equipment</header><div><div class="shop"><div><b>16-inch business laptop</b><p>Core 5, 16 GB memory, 512 GB drive</p><p><b>$1,157.10</b></p></div><button class="b" id="sorder">Place test order</button></div></div></div></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ban" viewBox="0 0 700 170" preserveAspectRatio="xMidYMid slice"><linearGradient id="bg1" x2="1" y2="1"><stop stop-color="#061a4d"/><stop offset="1" stop-color="#1769e0"/></linearGradient><rect width="700" height="170" fill="url(#bg1)"/><path d="M0 120C140 20 260 170 420 70S620 60 700 20" fill="none" stroke="#6fd0ff" stroke-width="3"/><path d="M0 140C160 50 280 180 440 90S630 80 700 45" fill="none" stroke="#b58cff" stroke-width="2"/><path d="M0 100C120 0 250 150 400 50S610 40 700 0" fill="none" stroke="#3f9dff" stroke-width="2"/><g fill="#cfeaff"><circle cx="70" cy="80" r="4"/><circle cx="180" cy="72" r="3"/><circle cx="300" cy="112" r="5"/><circle cx="390" cy="78" r="3"/></g><path d="M470 145l22-78h112l-16 78z" fill="#0a1228"/><path d="M484 137l17-62h92l-12 62z" fill="#58b4ff"/><path d="M448 145h152l10 11H438z" fill="#26375f"/><rect x="622" y="40" width="46" height="116" rx="4" fill="#0a1228"/><path d="M631 54h28M631 63h28" stroke="#58b4ff" stroke-width="3"/></symbol><symbol id="lap" viewBox="0 0 130 96"><rect x="20" y="10" width="90" height="60" rx="5" fill="#2b3240"/><rect x="26" y="16" width="78" height="48" fill="#a9c8e6"/><path d="M8 72h114l-8 12H16z" fill="#8a93a3"/></symbol><symbol id="srv" viewBox="0 0 130 96"><path d="M20 10h90v22H20zM20 37h90v22H20zM20 64h90v22H20z" fill="#2b3240"/><path d="M30 21h34M30 48h34M30 75h34" stroke="#a9c8e6" stroke-width="5"/><path d="M95 21h6M95 48h6M95 75h6" stroke="#4fc98a" stroke-width="6"/></symbol><symbol id="sup" viewBox="0 0 130 96"><path d="M28 56V46a37 37 0 0 1 74 0v10" fill="none" stroke="#2b3240" stroke-width="8"/><rect x="20" y="50" width="18" height="30" rx="7" fill="#0095d1"/><rect x="92" y="50" width="18" height="30" rx="7" fill="#0095d1"/></symbol><symbol id="tow" viewBox="0 0 130 96"><rect x="42" y="6" width="46" height="84" rx="4" fill="#2b3240"/><circle cx="65" cy="56" r="15" fill="#a9c8e6"/><path d="M50 20h30M50 29h30" stroke="#8a93a3" stroke-width="4"/></symbol></svg>
 <style>
-.empty{border:1px solid var(--line);border-radius:12px;padding:44px 20px;text-align:center}
-.empty svg{width:150px;height:110px}
-.empty h2{margin:14px 0 4px}
+.ed{display:grid;grid-template-columns:165px minmax(0,1fr) 250px;gap:16px;max-width:1300px;margin:0 auto}.strip div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0;min-height:74px;font-size:13px}.strip div:first-of-type{min-height:0;text-align:center;border-style:dashed;color:var(--soft)}.strip .b{width:100%;font-size:14px;padding:6px}.strip i{display:block;height:6px;background:#e8ebf1;margin-top:8px;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#f7f8f9;text-align:right;padding:9px 6px;font-weight:600}td{padding:14px 6px;text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}td small{display:block;color:var(--soft);font-size:13px;margin-top:3px}td svg{width:66px;height:48px;float:left;margin:0 12px 6px 0}
+.paper .ban{display:block;width:100%;height:auto;aspect-ratio:700/170}.doc h2{margin-top:26px}.stk{color:var(--ok);border:1px solid var(--ok);border-radius:4px;padding:1px 6px;font-size:12px}.side .act{position:sticky;bottom:0}.sum{margin:0 0 6px;display:flex;justify-content:flex-end;gap:16px;text-align:right}.sum b{min-width:92px}.sum.s{color:var(--soft);font-size:13px}.sum.t{border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+.side>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}.side dl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:7px;margin:0;font-size:14px}.side dt{color:var(--soft)}.side dd{margin:0;text-align:right}.act button{width:100%;margin-top:8px}
+@media(max-width:1000px){.ed{grid-template-columns:minmax(0,1fr) 230px}.strip{display:none}}@media(min-width:1001px) and (max-width:1180px){.ed{grid-template-columns:minmax(0,1fr) 240px}.strip{display:none}}@media(max-width:760px){.ed{grid-template-columns:minmax(0,1fr)}td svg{display:none}}
 </style>
-<section class="wrap" id="v-home"><div class="head"><h1>Quotes</h1><button class="pri" id="new">New quote</button></div>
-<div class="empty"><svg viewBox="0 0 150 110" aria-hidden="true"><rect x="38" y="8" width="84" height="98" rx="7" fill="#b9caff"/><rect x="28" y="3" width="84" height="98" rx="7" fill="#fff" stroke="#164df1" stroke-width="2"/><rect x="40" y="16" width="30" height="9" rx="2" fill="#164df1"/><path d="M40 38h60M40 49h60M40 60h42" stroke="#b9caff" stroke-width="5" stroke-linecap="round"/><rect x="72" y="76" width="28" height="12" rx="3" fill="#164df1"/></svg>
-<h2>No quotes yet</h2><p class="soft">Your sample company and products are ready to try.</p></div></section>
+<section id="v-edit" hidden><div class="ed"><div class="strip"><button class="b" type="button">Spreadsheet View</button><div>Manage cover page</div><span id="th"></span></div>
+<div class="paper"><svg class="ban" aria-hidden="true"><use href="#ban"/></svg><div id="doc" class="doc"></div></div>
+<div class="side"><div class="in soft" style="margin-bottom:12px">Add product</div><div><h2>ID: 1001</h2><dl><dt>Title</dt><dd id="et"></dd><dt>Customer</dt><dd>Test Company</dd><dt>Contact</dt><dd>Test Contact</dd><dt>Status</dt><dd><b>Draft</b></dd><dt>Template</dt><dd id="atp"></dd></dl></div><div class="act"><h2>Quote actions</h2><dl style="grid-template-columns:minmax(0,1fr) auto"><dt>Total Excluding ESTIMATED Sales Tax</dt><dd><b id="at2"></b></dd><dt>ESTIMATED Sales Tax</dt><dd id="at3"></dd></dl><button class="b" id="send">Send</button><button type="button">Mark as sent</button></div></div></div></section>
+<style>.cv{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px}.cv aside>div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:12px;font:14px/1.5 Arial,sans-serif}.cv aside svg{display:block;width:92px;margin:0 auto 12px}.cv .bl{width:100%;margin-top:8px}.ok{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.cv{grid-template-columns:minmax(0,1fr)}.cv aside{order:2}}</style>
+<section class="wrap" id="v-cust" hidden><div class="head"><h1>What your customer sees</h1><button class="b" id="cont">Continue</button></div><div class="cv"><aside><div><b>Shipping information</b><br>100 Main Street<br>Anytown, USA</div><div id="rep"><svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="45" fill="#cfe0f7"/><circle cx="45" cy="36" r="16" fill="#8a5a3c"/><path d="M13 77a34 34 0 0 1 64 0A45 45 0 0 1 13 77z" fill="#164df1"/></svg><b>Your name</b><br>Your title<br>Your company<span class="btn bl">Book a meeting</span><span class="btn bl">Chat with me</span></div></aside><div class="paper"><svg class="ban" aria-hidden="true"><use href="#ban"/></svg><div class="doc"><div id="cdoc"></div><h2>Signature &amp; Acceptance</h2><p>PO Number</p><span class="in" style="margin-bottom:14px"></span><div class="ok"><span class="btn bl">Approve</span><span class="btn">Decline</span></div></div></div></div></section>
+<style>.win{background:var(--blue);color:#fff;border-radius:10px;padding:24px clamp(18px,4vw,32px);margin-bottom:26px}.win p{margin:0}.plan,.slots{display:flex;flex-wrap:wrap;gap:8px}.plan{margin-bottom:14px}.next{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px clamp(18px,3vw,28px)}.next ol{margin:0 0 18px;padding-left:22px}.next li{margin:7px 0}</style>
+<section class="wrap" id="v-done" hidden><div class="win"><h1 id="wt" tabindex="-1"></h1><p id="wp"></p></div><h2>What else matters to you?</h2><p class="soft">Pick any. Each one goes on the agenda.</p><div class="opts" id="opts"></div><div class="plan" id="plan"></div><div class="next" id="next" aria-live="polite"></div></section>
+</main></div></div>
 <style>
-.pick{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
-.co{display:block;text-align:left;padding:12px 16px;min-width:260px}.co small{display:block;color:var(--soft);font-weight:400}.co.on{border:2px solid var(--blue);background:var(--tint)}
-#find{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 14px;font-size:16px}
-.hit{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:center;text-align:left;border-radius:0;border-width:0 1px 1px;padding:12px 14px}
-.hit small{display:block;color:var(--soft);font-weight:400}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 50px 90px;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.row span:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
-.sug{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--tint);border-radius:10px;padding:12px 16px;margin-top:16px}
-.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding:16px 0}
+.modal{position:fixed;inset:0;z-index:30;background:#0007;padding:62px 14px 14px;display:flex;justify-content:center;align-items:flex-start}
+.box{background:#fff;border-radius:12px;overflow:hidden;width:min(860px,100%);max-height:100%;display:flex;flex-direction:column}.box>h1{font-size:20px;padding:18px 24px 10px;margin:0}.body{overflow:auto;padding:4px 24px 12px}.foot{display:flex;gap:10px;padding:10px 24px 16px;align-items:center}
+.f{margin-bottom:12px}.f label,.lab{display:block;color:var(--soft);font-size:14px;margin-bottom:3px}.in{display:block;width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 12px;font-size:16px}.in.g{background:#f6f6f6;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.tog{display:flex;gap:9px;align-items:center;margin-bottom:12px}.tog::before{content:"";width:36px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 10px,#808080 8px,#ddd 9px)}.tog.y::before{background:radial-gradient(circle at 26px 10px,#35c982 8px,#a4dcb8 9px)}
+.drop{display:block;width:100%;text-align:left;border-radius:0 0 4px 4px;border-top:0}
+.pk{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px}.pk aside{font-size:14px}.pk aside b{display:block;margin:12px 0 6px;color:var(--soft)}.pk aside span{display:block;padding:4px 0}.pk aside span::before{content:"";display:inline-block;width:15px;height:15px;border:2px solid #777;border-radius:2px;margin-right:9px;vertical-align:-3px}.pk aside .y::before{background:#35c982;border-color:#35c982}
+.pr{display:grid;grid-template-columns:24px 80px minmax(0,1fr) 150px 120px;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 6px;align-items:start}.pr svg{width:80px;height:58px}.pr small{display:block;color:var(--soft);font-size:13px}.pr u{width:20px;height:20px;border:2px solid #777;border-radius:2px;text-decoration:none;line-height:15px;text-align:center}.pr[aria-checked=true] u{background:#35c982;border-color:#35c982}.pr em{font-style:normal;font-size:13px;color:var(--ok);border:1px solid var(--ok);border-radius:4px;padding:3px 7px;justify-self:start}
+.sn{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 14px;align-items:center;color:var(--soft)}
+@media(max-width:760px){.pk{grid-template-columns:minmax(0,1fr)}.pk aside{display:none}.pr{grid-template-columns:24px minmax(0,1fr) 120px}.pr svg,.pr em{display:none}.sn{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
-<section class="wrap" id="v-edit" hidden><div class="head"><h1>New quote</h1><button class="pri" id="prev">Preview</button></div>
-<h2>Who is it for?</h2><div class="pick"><button class="co" id="co">Test Company<small>Sample company, not in your PSA</small></button></div>
-<h2>Products</h2><label for="find" class="soft">Search products</label><input id="find" autocomplete="off" placeholder="Try laptop"><div id="hits"></div>
-<div id="lines"></div>
-<div class="sug" id="sug" hidden><span><b>Often sold with this laptop</b><br><span class="soft">USB-C docking station, $189.00</span></span><button id="dock">Add dock</button></div>
-<div class="tot" id="tot" hidden><span>Total</span><span id="sum"></span></div></section>
+<style>.stp{display:flex;gap:10px;align-items:center;margin:4px 0 20px;color:var(--soft)}.stp i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;flex:none}.stp u{flex:1;border-top:1px solid var(--line)}.stp .y{color:#000;font-weight:600}.stp .y i{background:#000;color:#fff}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dd{position:relative}.f label,.lab{color:#000!important;font-weight:500}.f em{color:#c8102e;font-style:normal}
+.menu{border:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:-4px;background:#fff}.menu button{display:flex;gap:12px;width:100%;justify-content:space-between;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 12px}.menu small{display:block;color:var(--soft);font-size:13px;font-weight:400}.menu span+span{text-align:right;flex:none}#chit span{text-align:left}.chip{display:inline-block;background:#d8f5e3;color:#0b6b3a;border-radius:20px;padding:1px 9px;font-size:13px}
+.pchip{display:inline-block;background:#bcbcbc;border-radius:20px;padding:1px 12px;margin-right:10px}.req.y{color:#0b5b2c}.req{background:#eef1f6;padding:10px 24px;color:#475069;font-size:14px}.foot.r{justify-content:flex-end}.tp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:7px 0}.tp button{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;gap:12px;align-items:center;text-align:left;border-radius:12px;padding:14px;min-height:76px}.tp small{display:block;color:var(--soft);font-weight:400;font-size:13px}.tp i{width:44px;height:44px;border-radius:6px;background:linear-gradient(#808080 32%,#dcdcdc 32%)}.tp .bk i{background:#eef1f6;display:grid;place-items:center;font-style:normal;font-size:22px}.tp u{width:22px;height:22px;border:1px solid #777;border-radius:50%}.tp [aria-checked=true]{background:#dadada;border-color:#000}.tp [aria-checked=true] u{border:7px solid #000;background:#fff}.sg{display:inline-flex;background:#eef1f6;border-radius:9px;padding:3px;margin-bottom:12px}.sg span{padding:6px 14px}.sg span:first-child{background:#fff;border-radius:7px;box-shadow:0 1px 3px #0003}@media(max-width:560px){.f .two{grid-template-columns:minmax(0,1fr);gap:8px}.f .two button{margin-top:0!important}.g2{grid-template-columns:minmax(0,1fr);gap:0}}</style>
+<div class="modal" id="m-new" hidden><div class="box" role="dialog" aria-labelledby="n1"><h1 id="n1">Create new quote</h1><div class="body"><div class="stp"><span class="y"><i>1</i></span><span class="y">Details</span><u></u><i>2</i>Template</div>
+<div class="g2"><div class="f"><div id="cw"><label for="cq">Company <em>*</em></label><input class="in" id="cq" placeholder="Search companies" autocomplete="off"><div class="menu" id="cm" hidden><button id="chit"><span>Test Company<small>Sample, not in your PSA</small></span></button></div></div></div><div class="f"><span class="lab">Company contact <em>*</em></span><span class="in" id="cc"></span></div></div>
+<div class="f"><span class="lab">Title</span><span class="in" id="ti"></span></div>
+<div class="f"><div class="two"><div id="pw"><label for="pq">Products</label><input class="in" id="pq" autocomplete="off"><div class="in" id="pc" hidden></div><div class="menu" id="rows" hidden></div></div><button type="button" style="align-self:start;margin-top:24px">Browse catalogue</button></div></div>
+<div class="f"><span class="lab">PO Number</span><span class="in"></span></div></div><div class="req" id="req"></div><div class="foot r"><button type="button">Close</button><button class="b off" id="nx">Next</button></div></div></div>
+<div class="modal" id="m-tpl" hidden><div class="box" role="dialog" aria-labelledby="n2"><h1 id="n2">Create new quote</h1><div class="body"><div class="stp"><i>1</i>Details<u></u><span class="y"><i>2</i></span><span class="y">Template</span></div><div class="sg"><span>Internal</span><span>Marketplace</span></div><span class="in soft">Search templates</span><div class="tp" id="tp" role="radiogroup" aria-label="Templates"></div></div><div class="foot"><span class="soft" id="from" style="margin-right:auto"></span><button type="button">Back</button><button type="button">Close</button><button class="b off" id="create">Create</button></div></div></div>
+<style>.swt{display:block;width:40px;height:23px;border-radius:12px;border:1px solid #7b8497;background:radial-gradient(circle at 11px 50%,#fff 8px,#eef1f6 9px)}.note{border:1px solid var(--line);border-radius:8px;height:92px;overflow:hidden}.note b{display:block;background:#eef1f6;padding:6px 12px;color:#475069;letter-spacing:8px}.box>h1{border-bottom:1px solid var(--line);margin-bottom:12px}</style>
+<div class="modal" id="m-send" hidden><div class="box" role="dialog" aria-labelledby="n3"><h1 id="n3">Send Now</h1><div class="body"><p>This quote will be sent to the customer.</p><div class="f"><span class="lab">To</span>Test Contact (you@example.com)</div>
+<div class="g2"><div class="f"><span class="lab">CC</span><span class="in soft">Search contacts</span></div><div class="f"><span class="lab">CC Internal</span><span class="in soft">Search contacts</span></div></div>
+<div class="g2"><div class="f"><span class="lab">Custom CC</span><span class="in soft">Add an e-mail address</span></div><div class="f"><span class="lab">Custom BCC</span><span class="in soft">Add an e-mail address</span></div></div>
+<div class="f"><span class="lab">Include PDF attachments in emails</span><span class="swt"></span></div><div class="f"><span class="lab">Internal note</span><div class="note" aria-hidden="true"><b>B<i>I</i>≡≣</b></div></div>
+<div class="g2"><div class="f"><span class="lab">Expires at <em>*</em></span><span class="in" id="ex"></span></div><div class="f"><span class="lab">Expiry notification at</span><span class="in" id="en"></span></div></div><div class="f"><span class="lab">Shipping type</span><span class="in">None</span></div></div>
+<div class="req y">All required fields are filled</div><div class="foot r"><button type="button">Cancel</button><button class="b" id="conf">Confirm</button></div></div></div>
 <style>
-.paper{background:#fff;color:#111a33;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px #0b174022}
-.paper header{background:var(--blue);color:#fff;padding:30px clamp(18px,4vw,36px)}.paper header h2{font-size:26px;margin:0 0 4px}
-.paper>div{padding:22px clamp(18px,4vw,36px)}.paper .row{border-color:#dde3f0}
-</style>
-<section class="wrap" id="v-preview" hidden><div class="head"><h1>Preview</h1><button class="pri" id="send">Send to me</button></div>
-<div class="paper"><header><h2>New laptop for your team</h2>Prepared for Test Company</header><div><p>Thanks for the chance to help. Here is what we recommend, set up and ready to use.</p><div id="plines"></div><div class="tot"><span>Total</span><span id="psum"></span></div></div></div></section>
-<style>
-.win{background:var(--blue);color:#fff;border-radius:14px;padding:26px clamp(18px,4vw,34px);margin-bottom:28px}.win p{margin:0}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 28px}.opts button{text-align:left;padding:13px 16px}
-[aria-pressed=true]{border:2px solid var(--blue)!important;background:var(--tint)}
-.plan{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.next{border:1px solid var(--line);border-radius:14px;padding:22px clamp(18px,3vw,28px)}.next ol{margin:0 0 18px;padding-left:22px}.next li{margin:7px 0}
-.slots{display:flex;flex-wrap:wrap;gap:10px}
-</style>
-<section class="wrap" id="v-done" hidden><div class="win"><h1 id="wt" tabindex="-1">Your first quote is ready</h1><p id="wp"></p></div>
-<h2>What made you choose Salesbuildr?</h2><p class="soft">One answer. We use it to plan what comes next.</p><div class="opts" id="opts"></div>
-<div id="out" hidden><div class="plan" id="plan"></div><div class="next" id="next" aria-live="polite"></div></div></section>
-</main></div>
-<style>
-#ring{position:fixed;z-index:40;border-radius:12px;border:3px solid #ffb020;box-shadow:0 0 0 9999px #0a133099;pointer-events:none;transition:all .25s}
-#coach{position:fixed;z-index:50;width:min(330px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 16px 50px #0008;transition:top .25s,left .25s}
+#ring{position:fixed;z-index:40;border-radius:12px;border:3px solid #ffb020;box-shadow:0 0 0 9999px #0a133059;pointer-events:none;transition:all .25s}
+#coach{position:fixed;z-index:50;width:min(330px,calc(100vw - 24px));background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 16px 50px #0008;transition:top .25s,left .25s}
 #coach h2{margin:4px 0 4px}#coach p{margin:0 0 12px;font-size:15px}#coach small{color:var(--soft);font-size:13px}
-#coach footer{display:flex;justify-content:space-between;gap:8px}#coach button{font-size:14px;padding:6px 12px}#coach .x{border:0;padding-left:0;color:var(--link)}
+#coach footer{display:flex;justify-content:space-between;gap:8px}#coach button{font-size:14px;padding:6px 12px}#coach .x{border:0;padding-left:0;color:var(--blue)}
 .nudge{animation:n .3s}@keyframes n{30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
 </style>
 <div id="ring" hidden></div>
@@ -87,58 +93,84 @@ main{overflow:auto;padding:28px clamp(16px,4vw,48px) 260px}
 <script>
 {
 const $=i=>document.getElementById(i),usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
-const P=[['14-inch business laptop','16 GB memory, 512 GB drive',1149],['16-inch performance laptop','32 GB memory, 1 TB drive',1799]];
-const T=[
-['home','new','Start your first quote','Click New quote. This takes a minute or two.'],
-['edit','co','Pick the test company','It is a sample, so nothing reaches a real customer or your PSA.'],
-['edit','find','Find a laptop','Type "laptop" in the search box.'],
-['edit','hit0','Add it to the quote','Click the first result.'],
-['edit','dock','Add the suggested dock','Add-ons like this appear by category. You can set your own later.'],
-['edit','prev','See what your customer sees','Click Preview.'],
-['preview','send','Send it to yourself','Open it like a customer would.']];
-const R=[
-['Reliable PSA sync',['Follow one sales order from quote to PSA','Review the suggested mapping together','Agree who needs to approve it before you connect']],
-['Bundles and custom builds',['Build one of your real bundles together','Check what your customer sees on the invoice','Check how the parts and costs reach your PSA']],
-['My team can quote on their own',['Your team builds a real quote while we help','Set up the template they will use most','Agree what each person can edit']],
-['A storefront for my customers',['Skip the quote training','Set up one category, one product and one test company','Place a test order together']],
-['Replacing our quoting tool',['Rebuild one of your current quotes together','List what has to move over','Set a switch date']]];
-const PL=['Starter','Advanced and Premium'];
-let step=0,on=true,start=0,lines=[],why=-1,plan=1;
-const view=v=>{for(const x of['home','edit','preview','done'])$('v-'+x).hidden=x!==v;$('main').scrollTop=0};
-const place=()=>{const s=T[step],e=s&&$(s[1]);if(!on||!e){$('ring').hidden=$('coach').hidden=true;return}
+// product: [name, spec, code, cost, price, stock, picture]
+const K=[
+{n:'Quote hardware',d:'Laptops, servers, network gear',w:'laptop',tpl:1,sec:'Desktops and laptops',cat:'Laptops',type:'Product',title:'New laptop for your team',p:[['16-inch business laptop','Core 5, 16 GB memory, 512 GB drive','NB16-512',1015,1157.10,274,'lap'],['16-inch business laptop','Core 5, 16 GB memory, 256 GB drive','NB16-256',899,1024.86,227,'lap'],['16-inch business laptop','Core 7, 16 GB memory, 256 GB drive','NB16-7',1115,1271.10,438,'lap']],
+ a:['Connect your distributor pricing','Build a real hardware quote together','Set your markup and the add-ons you sell most']},
+{n:'Quote services only',d:'No hardware to sell',w:'support',tpl:2,sec:'Managed services',cat:'Managed services',type:'Service',mo:1,title:'Managed IT support',p:[['Managed IT support, 25 users','Help desk, monitoring and patching','MS-25',2230,3125,0,'sup'],['Managed IT support, 10 users','Help desk, monitoring and patching','MS-10',940,1350,0,'sup']],
+ a:['Turn one of your service agreements into a template','Set up monthly pricing the way you bill it','Skip distributors, you do not need them']},
+{n:'Quote large, complex projects',d:'Statement of work, phases, fixed labor',w:'migration',tpl:3,sec:'Project phases',sow:[['What we will do','Replace two aging servers, move files, users and applications, and test every system with your team.'],['What you get','A migration plan, new servers in production, tested backups and a handover document.'],['Not included','Changes to business applications and work outside the four phases.'],['Fixed labor price','The labor price does not change unless the scope does.']],cat:'Projects',type:'Project',title:'Server migration project',p:[['Server migration, four phases','Statement of work, equipment and fixed labor','PRJ-MIG',51700,70100,0,'srv',[['Phase 1: Discovery and design','Fixed project labor',3100,4800],['Phase 2: Servers and licenses','Equipment',32000,38500],['Phase 3: Migration and cutover','Fixed project labor',13500,21600],['Phase 4: Testing and handover','Fixed project labor',3100,5200]]]],
+ a:['Rebuild one of your real projects together, phase by phase','Write the statement of work and set your fixed project labor','Save it as a template for the next project']},
+{n:'Quote bundles and custom builds',d:'Many parts, one price',w:'custom',tpl:1,sec:'Custom workstations',cat:'Bundles',type:'Bundle',title:'Custom workstation',p:[['Custom workstation','Processor, memory, drive, Windows 11 and build labor','BND-WS',1120,1450,0,'tow']],
+ a:['Build one of your real bundles together','Check what your customer sees on the invoice','Check how the parts and costs reach your PSA']},
+{n:'Open an online store',d:'Customers order without a quote',store:1,
+ a:['Skip the quote training','Set up one category and one test company','Connect the order to the system you use today']}];
+const TP=[['Start from blank','Build the quote from scratch.'],['Basic Hardware Quote',''],['Managed Services Proposal',''],['Project with Statement of Work','Proposed sample, not in new accounts today']];
+const QT=w=>[
+['home','new','Start your first quote','Click New. This takes a minute or two.'],
+['new','cw','Choose the test company','Click the field and pick Test Company. The contact and title fill in for you.'],
+['new','pw','Add a product',`Type "${w}" and pick the first result.`],
+['new','nx','Go to templates','You could also add products later, in the editor. Click Next.'],
+['tpl','tpk','Pick a template','Start with a sample. You can build your own later.'],
+['tpl','create','Create the quote','Click Create. The template does the rest.'],
+['edit','send','Your quote is ready to send','Header, letter, product and total are in place. Only you see cost and markup. Click Send.'],
+['send','conf','Check who gets it','It goes to your test contact, and the dates are already set. Click Confirm.'],
+['cust','cont','This is what arrives','No cost or markup, and your name right beside it. Click Continue.']];
+const ST=[
+['store','sadd','Put one product in your store','Click Add to store. One product is enough to test.'],
+['store','sview','See it as your customer','Click View as customer.'],
+['shop','sorder','Place a test order','It uses the test company, so nothing is really ordered.']];
+const M=[['Reliable PSA sync','Follow one order into your PSA and check the mapping'],['My team can work on their own','Have your team do it while we help'],['Moving from another tool','List what has to move over and set a switch date']];
+const PL=['Starter','Advanced and Premium'],title='Test Company '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+let T=[],k=null,step=0,on=true,start=0,sel=-1,added=false,tp=-1,more=[],plan=1;
+{const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};$('ex').textContent=d(14);$('en').textContent=d(12)+'  00:00'}
+$('nav').innerHTML='<b>Salesbuildr</b><small>Workspace</small>'+['Dashboard','Products','Opportunities','Quotes','>Quotes','>Templates','>Widgets','>Cover pages','Whitespace','Procurement','Companies','Prospects','Contacts'].map(x=>`<div class="${x.endsWith('Quotes')?'on ':''}${x[0]==='>'?'in2':''}">${x.replace('>','')}</div>`).join('');
+const view=v=>{const base={new:'home',tpl:'home',send:'edit'}[v]||v;for(const x of['ask','home','store','shop','edit','cust','done'])$('v-'+x).hidden=x!==base;for(const x of['new','tpl','send'])$('m-'+x).hidden=x!==v;$('main').scrollTop=0};
+const place=()=>{const s=T[step],e=s&&$(s[1]);if(!on||!e||e.hidden){$('ring').hidden=$('coach').hidden=true;return}
  $('ring').hidden=$('coach').hidden=false;const r=e.getBoundingClientRect(),c=$('coach'),h=c.offsetHeight,w=c.offsetWidth;
- Object.assign($('ring').style,{left:r.left-7+'px',top:r.top-7+'px',width:r.width+14+'px',height:r.height+14+'px'});
- const below=r.bottom+20+h<innerHeight;c.style.top=(below?r.bottom+20:Math.max(8,r.top-h-20))+'px';c.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px'};
+ Object.assign($('ring').style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
+ const below=r.bottom+18+h<innerHeight;c.style.top=(below?r.bottom+18:Math.max(8,r.top-h-18))+'px';c.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';if(s[1]==='cont'){c.style.top=innerHeight-h-14+'px';c.style.left=innerWidth-w-14+'px'}};
 const show=()=>{const s=T[step];$('resume').hidden=on||!s;if(!s){place();return}
  view(s[0]);$('cn').textContent=`Step ${step+1} of ${T.length}`;$('ch').textContent=s[2];$('cp').textContent=s[3];
- if(on){const e=$(s[1]);if(e){e.scrollIntoView({block:'center'});e.focus({preventScroll:true})}}place()};
-const draw=()=>{const h=lines.map(l=>`<div class="row"><span>${l[0]}</span><span>1</span><span>${usd(l[1])}</span></div>`).join(''),t=usd(lines.reduce((a,l)=>a+l[1],0));
- $('lines').innerHTML=$('plines').innerHTML=h;$('sum').textContent=$('psum').textContent=t;$('tot').hidden=!lines.length};
-const go=n=>{if(!start)start=Date.now();step=Math.max(step,n);show()};
-const search=()=>{const q=$('find').value.trim().toLowerCase(),m=q.length>2&&!lines.length?P.map((p,i)=>[p,i]).filter(([p])=>p[0].includes(q)):[];
- $('hits').innerHTML=m.map(([p,i])=>`<button class="hit" id="hit${i}" data-i="${i}"><span>${p[0]}<small>${p[1]}</small></span><span>${usd(p[2])}</span></button>`).join('');
- if(m.length&&step===2){step=3;show();$('find').focus({preventScroll:true})}else place()};
-const finish=skip=>{step=T.length;on=false;const s=start?Math.max(1,Math.round((Date.now()-start)/1000)):0;
- $('wt').textContent=skip?'After the first quote':'Your first quote is ready';
- $('wp').textContent=skip?'This is where the guide hands over to a person.':`Built in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}, before connecting a PSA.`;view('done');show();opts();$('wt').focus()};
-const opts=()=>{$('opts').innerHTML=R.map((r,i)=>`<button data-w="${i}" aria-pressed="${i===why}">${r[0]}</button>`).join('');$('out').hidden=why<0;if(why<0)return;
+ if(on){const e=$(s[1]);if(e&&!e.hidden){e.scrollIntoView({block:'nearest'});(e.querySelector('input:not(:disabled)')||e).focus({preventScroll:true})}}place()};
+const go=n=>{step=Math.max(step,n);show()};
+const pc=(c,p)=>((p-c)/c*100).toFixed(1)+'%';
+const doc=own=>{const p=k.p[Math.max(sel,0)],L=p[7]||[[p[0],p[2],p[3],p[4]]],c=L.reduce((a,l)=>a+l[2],0),t=L.reduce((a,l)=>a+l[3],0),tax=t*.075,m=k.mo?' (month)':'',
+ cell=l=>usd(l[3])+(own?`<small>${usd(l[2])} Cost</small><small>${pc(l[2],l[3])} Markup</small><small>${usd(l[3]-l[2])} Profit</small>`:''),
+ row=(a,b,z='')=>`<div class="sum ${z}"><span>${a}</span><b>${b}</b></div>`;
+ const now=new Date(),letter=`<p>${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><p><b>Test Company</b><br>Test Contact<br>100 Main Street<br>Anytown, USA</p><p>Dear Test,</p><p>We'd like to thank <b>Test Company</b> for the opportunity to quote.</p><p>We trust this quote meets your requirements. If you have any questions, please let us know.</p><p><b>Your name</b><br>Your title</p>`;
+ return letter+(k.sow?`<h2>Statement of work</h2>${k.sow.map(x=>`<p><b>${x[0]}.</b> ${x[1]}</p>`).join('')}`:'')+`<h2>${k.sec}</h2><table><thead><tr><th>Product info</th><th>Quantity</th><th>Price${m}</th><th>Total${m}</th></tr></thead><tbody>${L.map(l=>`<tr><td><svg aria-hidden="true"><use href="#${p[6]}"/></svg>${l[0]}<small>${p[7]?'':p[1]}</small><small>${p[7]?l[1]:own?'MPN: '+l[1]:''}</small>${own&&p[5]?`<small>TD Synnex <span class="stk">IN STOCK : ${p[5]}</span></small>`:''}</td><td>1</td><td>${cell(l)}</td><td>${cell(l)}</td></tr>`).join('')}</tbody></table>${row(k.sec+(k.mo?' Monthly':' One-time'),usd(t))}<h2>Summary</h2>${row(k.mo?'Monthly':'One-time',usd(t))}${own?row(`(Markup) Cost (${pc(c,t)})`,usd(c),'s')+row(`(Margin) Profit (${((t-c)/t*100).toFixed(1)}%)`,usd(t-c),'s'):''}${row('Total Excluding ESTIMATED Sales Tax',usd(t),'t')}${row('ESTIMATED Sales Tax',usd(tax),'s')}${row('Total Including ESTIMATED Sales Tax',usd(t+tax))}<h2>Terms and Conditions</h2><p class="soft">Your standard terms go here.</p>`};
+const menu=()=>{const q=$('pq').value.trim().toLowerCase(),m=k&&!k.store&&!added&&q.length>1?k.p.map((p,i)=>[p,i]).filter(([p])=>(k.w+' '+p[0]).toLowerCase().includes(q)):[];
+ $('rows').hidden=!m.length;$('rows').innerHTML=m.map(([p,i])=>`<button data-i="${i}"><span>${p[0]}<small>${p[1]}</small></span><span>${usd(p[4])}<small>${usd(p[3])} cost ${p[5]?'<span class="chip">In stock</span>':''}</small></span></button>`).join('');place()};
+const draw=()=>{const co=!$('cq').disabled,rq=co?'2 required fields left: Company, Company contact':'All required fields are filled';$('cc').innerHTML=co?'<span class="soft">Search contacts</span>':'Test Contact';$('ti').textContent=co?'':title;$('et').textContent=title;$('req').textContent=rq;$('req').className='req'+(co?'':' y');$('create').classList.toggle('off',tp<0);$('from').textContent=tp<0?'':'Starting from '+TP[tp][0];$('atp').textContent=tp<0?'':TP[tp][0];$('nx').classList.toggle('off',co);$('pq').placeholder='Search products';
+ if(!k||k.store)return;
+ $('doc').innerHTML=doc(1);$('cdoc').innerHTML=doc(0);const W=['Cover letter',...(k.sow?['Statement of work']:[]),'Products','Financial summary','Terms','Total'];
+ $('tp').innerHTML=TP.map((x,i)=>i===3&&k.tpl!==3?'':`<button role="radio" data-i="${i}" ${i===k.tpl?'id="tpk"':''} class="${i?'':'bk'}" aria-checked="${i===tp}"><i>${i?'':'+'}</i><span>${x[0]}<small>${x[1]}</small></span><u></u></button>`).join('');
+ $('th').innerHTML=W.map((x,i)=>`<div>${i+1} <b>${x.replace('&','&amp;')}</b><i></i><i style="width:70%"></i></div>`).join('');const t=k.p[Math.max(sel,0)][4];$('at2').textContent=usd(t);$('at3').textContent=usd(t*.075)};
+const finish=skip=>{if(!k)k=K[0];step=T.length;on=false;const s=start?Math.max(1,Math.round((Date.now()-start)/1000)):0;
+ $('wt').textContent=skip?'The handover to a person':k.store?'Your first test order is placed':'Your first quote is sent';
+ $('wp').textContent=skip?`Example answer: ${k.n.toLowerCase()}.`:`Done in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}, before connecting a PSA.`;view('done');show();opts();$('wt').focus()};
+const opts=()=>{$('opts').innerHTML=M.map((r,i)=>`<button data-w="${i}" aria-pressed="${more.includes(i)}">${r[0]}</button>`).join('');
  $('plan').innerHTML=PL.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===plan}">${p}</button>`).join('');
- $('next').innerHTML=`<h2>${plan?'Your first session, with a person':'Your next steps, with help when you want it'}</h2><ol>${R[why][1].map(x=>`<li>${x}</li>`).join('')}</ol><p class="soft">${plan?'Your onboarding specialist sees your answer before the call. Pick a sample time:':'Follow the in-app guide, or bring these to weekly office hours.'}</p><div class="slots">${(plan?['Tuesday 10:00','Wednesday 14:00','Thursday 11:00']:['Join office hours','Ask a person now']).map(x=>`<button data-s="${x}">${x}</button>`).join('')}</div>`};
-const reset=()=>{step=0;on=true;start=0;lines=[];why=-1;plan=1;$('find').value='';$('hits').innerHTML='';$('co').classList.remove('on');$('sug').hidden=true;draw();show()};
+ $('next').innerHTML=`<h2>${plan?'Your first session: 45 minutes with a person':'Your next steps, with help when you want it'}</h2><p class="soft">You told us: ${k.n.toLowerCase()}.</p><ol>${[...k.a,...more.map(i=>M[i][1])].map(x=>`<li>${x}</li>`).join('')}</ol><p class="soft">${plan?'Your onboarding specialist sees this before the call. Pick a sample time:':'Follow the in-app guide, or bring these to weekly office hours.'}</p><div class="slots">${(plan?['Tuesday 10:00','Wednesday 14:00','Thursday 11:00']:['Join office hours','Ask a person now']).map(x=>`<button data-s="${x}">${x}</button>`).join('')}</div>`};
+const reset=()=>{T=[];k=null;step=0;on=true;start=0;sel=-1;added=false;tp=-1;$('pc').hidden=true;$('pq').hidden=false;more=[];plan=1;$('cq').value=$('pq').value='';$('cq').disabled=$('pq').disabled=false;$('cm').hidden=$('rows').hidden=true;$('sadd').textContent='Add to store';$('sstate').textContent='No products in this category yet.';draw();show();view('ask')};
+$('kinds').innerHTML=K.map((x,i)=>`<button data-k="${i}">${x.n}<small>${x.d}</small></button>`).join('');
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=K[b.dataset.k];start=Date.now();T=k.store?ST:QT(k.w);draw();show()};
 $('new').onclick=()=>go(1);
-$('co').onclick=()=>{$('co').classList.add('on');go(2)};
-$('find').oninput=search;
-$('hits').onclick=e=>{const b=e.target.closest('.hit');if(!b)return;const p=P[b.dataset.i];lines=[[p[0],p[2]]];$('find').value='';$('hits').innerHTML='';$('sug').hidden=false;draw();go(4)};
-$('dock').onclick=()=>{lines.push(['USB-C docking station',189]);$('sug').hidden=true;draw();go(5)};
-$('prev').onclick=()=>{if(lines.length)go(6)};
-$('send').onclick=()=>finish(false);
-$('auto').onclick=()=>{const id=T[step][1];if(id==='find'){$('find').value='laptop';search()}else $(id).click()};
+const cmenu=()=>{const q=$('cq').value.trim().toLowerCase();$('cm').hidden=$('cq').disabled||!'test company'.includes(q);place()};
+$('cq').onclick=$('cq').oninput=cmenu;$('pq').oninput=menu;
+$('chit').onclick=()=>{$('cq').value='Test Company';$('cq').disabled=true;$('cm').hidden=true;draw();go(2)};
+const pick=i=>{sel=i;added=true;$('pc').innerHTML=`<span class="pchip">${k.p[i][0]}</span><span class="soft">Search products</span>`;$('pc').hidden=false;$('pq').hidden=true;$('pq').disabled=true;$('rows').hidden=true;draw();go(3)};
+$('rows').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('nx').onclick=()=>{if($('cq').disabled&&added)go(4)};$('tp').onclick=e=>{const b=e.target.closest('button');if(b){tp=+b.dataset.i;draw();go(5)}};$('create').onclick=()=>{if(tp>=0)go(6)};$('send').onclick=()=>go(7);$('conf').onclick=()=>go(8);$('cont').onclick=()=>finish(false);
+$('sadd').onclick=()=>{$('sadd').textContent='In store';$('sstate').textContent='1 product in this category.';go(1)};$('sview').onclick=()=>go(2);$('sorder').onclick=()=>finish(false);
+$('auto').onclick=()=>{const id=T[step][1];if(id==='cw')$('chit').click();else if(id==='pw')pick(0);else $(id).click()};
 $('exit').onclick=()=>{on=false;show()};$('resume').onclick=()=>{on=true;show()};$('restart').onclick=reset;$('skip').onclick=()=>finish(true);
-$('opts').onclick=e=>{const b=e.target.closest('button');if(b){why=+b.dataset.w;opts();$('next').scrollIntoView({block:'nearest'})}};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.w;more=more.includes(i)?more.filter(x=>x!==i):[...more,i];opts()}};
 $('plan').onclick=e=>{const b=e.target.closest('button');if(b){plan=+b.dataset.p;opts()}};
-$('next').onclick=e=>{const b=e.target.closest('button');if(b){$('next').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));b.textContent=b.dataset.s+' (selected)'}};
-addEventListener('click',e=>{if(!on||!T[step]||e.target.closest('.bar,#coach'))return;const t=$(T[step][1]);if(t&&!t.contains(e.target)&&!(step===3&&e.target.closest('#find,.hit'))){e.preventDefault();e.stopPropagation();const c=$('coach');c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}},true);
-addEventListener('resize',place);$('main').addEventListener('scroll',place);document.fonts?.ready.then(place);
+$('next').onclick=e=>{const b=e.target.closest('button');if(b)$('next').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+addEventListener('click',e=>{if(!on||!T[step]||e.target.closest('.bar,#coach'))return;const id=T[step][1],t=$(id);if(t&&!t.contains(e.target)){e.preventDefault();e.stopPropagation();const c=$('coach');c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}},true);
+addEventListener('resize',place);addEventListener('scroll',place,true);document.fonts?.ready.then(place);
 reset();
 }
 </script></body></html>
